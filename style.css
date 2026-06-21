@@ -1,0 +1,467 @@
+/* ================= GLOBAL SETTINGS & DESIGN SYSTEM ================= */
+:root {
+    --primary: #4f46e5;       /* Premium Indigo Royal Blue */
+    --primary-light: #eeebff;
+    --bg-gray: #f8fafc;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --card-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.1), 0 8px 10px -6px rgba(79, 70, 229, 0.1);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* আইফোনের মতো রাউন্ডেড মোবাইল অ্যাপ্লিকেশন ফ্রেম */
+.app-container {
+    width: 100%;
+    max-width: 412px;
+    height: 860px;
+    background-color: var(--bg-gray);
+    border-radius: 40px;
+    box-shadow: 0 25px 60px -15px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 6px solid #ffffff;
+}
+
+/* স্ক্রিন হ্যান্ডলিং */
+.app-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideIn 0.25s ease-out;
+}
+
+.screen-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    padding-bottom: 95px;
+}
+
+/* ================= HEADER UI ELEMENTS ================= */
+.main-header {
+    background-color: var(--primary);
+    padding: 35px 24px 25px 24px;
+    color: white;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+}
+
+.header-top h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.premium-badge { color: #f59e0b; }
+
+/* সার্চ বক্স স্টাইল */
+.search-box {
+    background: white;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    margin-left: 12px;
+    color: var(--text-dark);
+}
+
+.search-box i { color: var(--text-muted); font-size: 18px; cursor: pointer; }
+.search-box i.fa-microphone:hover { color: var(--primary); }
+
+/* ল্যাঙ্গুয়েজ রাউটার পিলস */
+.language-router {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.lang-pill {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.lang-pill:hover { background: rgba(255, 255, 255, 0.25); }
+.lang-pill img { border-radius: 2px; }
+
+/* ================= GRID & CARDS UI ================= */
+.promo-banner {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    border-radius: 24px;
+    padding: 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    box-shadow: var(--card-shadow);
+}
+
+.promo-text h3 { margin: 0 0 6px 0; font-size: 18px; }
+.promo-text p { margin: 0; color: #c7d2fe; font-size: 13px; }
+.globe-icon { font-size: 40px; color: #818cf8; opacity: 0.8; }
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.grid-item {
+    background: white;
+    border-radius: 20px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.grid-item:hover { transform: translateY(-3px); box-shadow: var(--card-shadow); }
+.grid-item i { font-size: 26px; }
+
+.item-blue i { color: #2563eb; }
+.item-teal i { color: #0d9488; }
+.item-orange i { color: #ea580c; }
+.item-pink i { color: #db2777; }
+.grid-item span { font-weight: 600; color: var(--text-dark); font-size: 14px; }
+
+.section-title { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; }
+
+/* Word of the day card */
+.word-card-day {
+    background: white;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    cursor: pointer;
+}
+
+.card-day-header { display: flex; justify-content: space-between; align-items: center; }
+.card-day-header h4 { margin: 0; font-size: 20px; color: var(--text-dark); }
+.card-day-header i { color: var(--primary); }
+
+.pos-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.word-definition { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+
+/* ================= SUB SCREENS COMMON UI ================= */
+.sub-header {
+    background: white;
+    padding: 25px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    color: var(--text-dark);
+}
+
+.sub-header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.sub-header i { font-size: 20px; cursor: pointer; }
+
+.result-main-card {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01);
+    margin-bottom: 20px;
+}
+
+.result-main-card h1 { margin: 0 0 4px 0; font-size: 32px; color: var(--text-dark); }
+#wordPhonetic { margin: 0 0 10px 0; color: var(--text-muted); }
+
+.accent-audio-box { display: flex; justify-content: center; gap: 12px; margin-top: 15px; }
+.accent-audio-box button {
+    background: var(--primary-light);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 12px;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.info-block { margin-bottom: 20px; }
+.info-block h3 { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.block-text { background: white; padding: 16px 20px; border-radius: 16px; margin: 0; color: var(--text-dark); line-height: 1.5; }
+.italic { font-style: italic; }
+
+.tags-container { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { background: white; padding: 6px 14px; border-radius: 12px; font-size: 14px; font-weight: 500; color: var(--text-dark); border: 1px solid #e2e8f0; }
+
+/* ================= TRANSLATE BOXES ================= */
+.translate-box {
+    background: white;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01);
+}
+
+.translate-box textarea {
+    width: 100%;
+    height: 120px;
+    border: none;
+    outline: none;
+    resize: none;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.output-box { background: #f1f5f9; min-height: 120px; }
+.placeholder-text { color: var(--text-muted); }
+.action-btn-main {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* ================= AI CHAT INTERFACE ================= */
+.ai-layout { display: flex; flex-direction: column; height: 100%; }
+.chat-container { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; }
+.chat-bubble { max-width: 80%; padding: 14px 16px; border-radius: 18px; font-size: 14px; line-height: 1.4; }
+.chat-bubble.bot { background: white; color: var(--text-dark); align-self: flex-start; border-bottom-left-radius: 4px; }
+.chat-bubble.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+.chat-input-area {
+    display: flex;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 16px;
+    align-items: center;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
+}
+
+.chat-input-area input { flex: 1; border: none; outline: none; font-size: 15px; }
+.chat-input-area button { background: var(--primary); color: white; border: none; width: 40px; height: 40px; border-radius: 12px; cursor: pointer; }
+
+/* ================= VOCABULARY QUIZ UI ================= */
+.quiz-card { background: white; border-radius: 24px; padding: 24px; text-align: center; }
+.quiz-options { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+.option-btn {
+    background: var(--bg-gray);
+    border: 2px solid #e2e8f0;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.option-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+.correct-ans { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; font-weight: 600; }
+.wrong-ans { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+
+/* ================= MODAL LANGUAGE DIALOG ================= */
+.modal {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+    padding: 24px;
+    max-height: 70%;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.modal-header h3 { margin: 0; font-size: 18px; }
+.modal-header i { font-size: 20px; cursor: pointer; }
+
+.lang-search-box { background: var(--bg-gray); padding: 12px; border-radius: 12px; margin-bottom: 15px; }
+.lang-search-box input { border: none; background: transparent; width: 100%; outline: none; font-size: 15px; }
+.lang-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+.lang-item { display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+.lang-item:hover { background: var(--bg-gray); }
+
+/* ================= GLOBAL BOTTOM NAV ================= */
+.global-bottom-nav {
+    position: absolute;
+    bottom: 0; width: 100%;
+    height: 75px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+    z-index: 10;
+}
+
+.nav-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-weight: 500; cursor: pointer; }
+.nav-tab i { font-size: 20px; }
+.nav-tab.active { color: var(--primary); }
+
+/* UTILITIES */
+.hidden { display: none !important; }
+.hidden-layout { opacity: 0; pointer-events: none; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* =================================================================
+   DARK MODE STYLING ENGINE (🌙 ৬. সম্পূর্ণ থিম ওভাররাইড)
+   ================================================================= */
+.dark-mode {
+    background: #111827 !important;
+    color: #f9fafb !important;
+}
+
+.dark-mode .app-container {
+    background: #1f2937 !important;
+    border-color: #374151;
+}
+
+.dark-mode .main-header, 
+.dark-mode .sub-header {
+    background: #1f2937 !important;
+    border-bottom: 1px solid #374151;
+}
+
+.dark-mode .search-box {
+    background: #374151 !important;
+}
+
+.dark-mode .search-box input {
+    color: white !important;
+}
+
+.dark-mode .lang-pill {
+    background: #374151 !important;
+    color: #f9fafb !important;
+    border-color: #4b5563 !important;
+}
+
+.dark-mode .translate-box,
+.dark-mode .result-main-card,
+.dark-mode .quiz-card,
+.dark-mode .word-card-day,
+.dark-mode .info-block,
+.dark-mode .modal-content {
+    background: #374151 !important;
+    color: white !important;
+    border-color: #4b5563 !important;
+}
+
+.dark-mode #transInput, 
+.dark-mode #aiInput {
+    background: #1f2937 !important;
+    color: white !important;
+    border: 1px solid #4b5563;
+}
+
+.dark-mode .chat-bubble.bot {
+    background: #4b5563 !important;
+    color: white !important;
+}
+
+.dark-mode .lang-item {
+    color: white !important;
+}
+
+.dark-mode .lang-item:hover {
+    background: #4b5563 !important;
+}
+
+.dark-mode .section-title {
+    color: #cbd5e1 !important;
+}
+
+/* =================================================================
+   MODAL STRUCTURAL CONFIGURATIONS
+   ================================================================= */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.modal.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: #ffffff;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-in-One Global Dictionary Pro</title>
+    <link rel="apple-touch-icon" href="icon2(1).png">
+<link rel="icon" type="image/png" href="icon2(1).png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <section id="homeScreen" class="app-screen">
+            <header class="main-header">
+                <div class="header-top">
+                    <i class="fa-solid fa-bars" onclick="openMenuModal()" style="cursor: pointer;"></i>
+                    <h2>All-in-One Dictionary</h2>
+                    <i class="fa-solid fa-crown premium-badge" onclick="openMenuModal()" style="cursor: pointer;"></i>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="mainSearchInput" placeholder="Search a word...">
+                    <i class="fa-solid fa-microphone" onclick="startVoiceSearch()" style="cursor: pointer; color: var(--primary);"></i>
+                </div>
+
+                <div class="language-router">
+                    <div class="lang-pill" onclick="openLangModal('from')">
+                        <img id="fromFlag" src="https://flagcdn.com/16x12/us.png" alt="flag">
+                        <span id="fromLangText">English</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right-arrow-left" onclick="swapLanguages()"></i>
+                    <div class="lang-pill" onclick="openLangModal('to')">
+                        <img id="toFlag" src="https://flagcdn.com/16x12/bd.png" alt="flag">
+                        <span id="toLangText">Bengali</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="screen-content">
+                <div class="promo-banner" onclick="switchScreen('offlineSearchScreen')" style="cursor: pointer;">
+                    <div class="promo-text">
+                        <h3>50 Important Languages</h3>
+                        <p>All in One Place (Offline-Hybrid)</p>
+                    </div>
+                    <i class="fa-solid fa-earth-americas globe-icon"></i>
+                </div>
+
+                <div class="features-grid">
+                    <div class="grid-item item-blue" onclick="switchScreen('dictScreen')">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        <span>Dictionary</span>
+                    </div>
+                    <div class="grid-item item-teal" onclick="switchScreen('transScreen')">
+                        <i class="fa-solid fa-language"></i>
+                        <span>Translate</span>
+                    </div>
+                    <div class="grid-item item-orange" onclick="switchScreen('aiScreen')">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>AI Assistant</span>
+                    </div>
+                    <div class="grid-item item-pink" onclick="switchScreen('quizScreen')">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Vocabulary Quiz</span>
+                    </div>
+                </div>
+
+                <div class="section-title">Word of the Day</div>
+                <div class="word-card-day" id="dailyWordCard">
+                    <div class="card-day-header">
+                        <h4 id="dailyWordTitle">Serendipity</h4>
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+                    <p class="pos-tag">Noun</p>
+                    <p class="word-definition" id="dailyWordDef">The occurrence and development of events by chance in a happy or beneficial way.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="dictScreen" class="app-screen hidden">
+            <header class="sub-header">
+                <i class="fa-solid fa-arrow-left" onclick="switchScreen('homeScreen')"></i>
+                <h2>Word Meaning</h2>
+                <i class="fa-regular fa-heart" id="heartIcon" onclick="toggleFavorite()" style="cursor: pointer;"></i>
+            </header>
+            <div class="screen-content">
+                <div class="result-main-card">
+                    <h1 id="wordTitle">Love</h1>
+                    <p id="wordPhonetic">/lʌv/</p>
+                    <span class="pos-tag" id="wordPos">Noun</span>
+                    
+                    <div class="accent-audio-box">
+                        <button onclick="playAccentAudio('uk')"><i class="fa-solid fa-volume-high"></i> British</button>
+                        <button onclick="playAccentAudio('us')"><i class="fa-solid fa-volume-high"></i> American</button>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <h3><i class="fa-solid fa-align-left"></i> Definition</h3>
+                    <p id="wordDefinition" class="block-text">An intense feeling of deep affection.</p>
+                </div>
+
+                <div class="info-block">
+                    <h3><i class="fa-solid fa-quote-left"></i> Example Usage</h3>
+                    <p id="wordExample" class="block-text italic">"She has a deep love for her family."</p>
+                </div>
+
+                <div class="info-block">
+                    <h3><i class="fa-solid fa-layer-group"></i> Synonyms & Antonyms</h3>
+                    <div class="tags-container" id="wordSyns">
+                        <span class="tag">affection</span>
+                        <span class="tag">fondness</span>
+                        <span class="tag">devotion</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="offlineSearchScreen" class="app-screen hidden">
+            <header class="sub-header">
+                <i class="fa-solid fa-arrow-left" onclick="switchScreen('homeScreen')"></i>
+                <h2>Offline Converter</h2>
+                <i class="fa-solid fa-circle-check" style="color: #10b981;"></i>
+            </header>
+            
+            <div class="screen-content ai-layout">
+                <div class="offline-lang-selector" style="padding: 12px 15px; width: 100%; box-sizing: border-box; background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                    <label for="offlineToLang" style="font-size: 11px; color: #64748b; font-weight: 700; display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Convert English To:</label>
+                    <select id="offlineToLang" onchange="filterOfflineSearch()" style="width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #cbd5e1; background: white; font-weight: 600; color: #1e293b; font-size: 15px; outline: none; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                        <option value="bn">Bengali (🇧🇩)</option>
+                        <option value="fr">French (🇫🇷)</option>
+                        <option value="es">Spanish (🇪🇸)</option>
+                        <option value="de">German (🇩🇪)</option>
+                        <option value="zh">Chinese (🇨🇳)</option>
+                        <option value="ar">Arabic (🇦🇪)</option>
+                    </select>
+                </div>
+
+                <div class="chat-container" id="offlineSearchResults" style="display: flex; flex-direction: column; gap: 12px; padding: 15px; flex: 1; overflow-y: auto;">
+                    <div class="chat-bubble bot" style="max-width: 100%; width: 100%;">
+                        Select a language above and type a word to see its main word and offline translation instantly!
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <input type="text" id="offlineSearchInput" placeholder="Type a word to search..." oninput="filterOfflineSearch()">
+                    <button onclick="filterOfflineSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="transScreen" class="app-screen hidden">
+            <header class="sub-header">
+                <i class="fa-solid fa-arrow-left" onclick="switchScreen('homeScreen')"></i>
+                <h2>Translate</h2>
+                <i class="fa-solid fa-camera" onclick="triggerCameraOCR()"></i>
+            </header>
+            <div class="screen-content">
+                <div class="translate-box">
+                    <textarea id="transInput" placeholder="Enter text here..."></textarea>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button class="action-btn-main" onclick="performTranslation()" style="flex: 2;">Translate</button>
+                        <button class="action-btn-main" onclick="startTranslateVoice()" style="flex: 1; background: #10b981;"><i class="fa-solid fa-microphone"></i> Speak</button>
+                    </div>
+                </div>
+                <div class="translate-box output-box">
+                    <div id="transOutput" class="placeholder-text">Translation output will appear here...</div>
+                    <button class="action-btn-main" onclick="speakTranslation()" style="margin-top: 15px; background: #6366f1; width: 100%"><i class="fa-solid fa-volume-high"></i> Listen</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="aiScreen" class="app-screen hidden">
+            <header class="sub-header">
+                <i class="fa-solid fa-arrow-left" onclick="switchScreen('homeScreen')"></i>
+                <h2>AI Assistant</h2>
+                <i class="fa-solid fa-circle-info"></i>
+            </header>
+            <div class="screen-content ai-layout">
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-bubble bot">Hello! I am your AI Language Assistant. Ask me to explain difficult grammar rules, generate sample sentences, or explain any word!</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="aiInput" placeholder="Ask anything about language...">
+                    <button onclick="sendAiMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="quizScreen" class="app-screen hidden">
+            <header class="sub-header" style="flex-direction: column; gap: 10px; padding: 15px 20px;">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                    <i class="fa-solid fa-arrow-left" onclick="switchScreen('homeScreen')"></i>
+                    <h2>Vocabulary Quiz</h2>
+                    <span id="quizScore" style="font-weight: 700; color: var(--primary);">Score: 0/0 🔥 0</span>
+                </div>
+                
+                <div class="language-router" style="width: 100%; background: var(--bg-gray); padding: 8px 12px; border-radius: 12px; box-sizing: border-box;">
+                    <div class="lang-pill" onclick="openLangModal('quizFrom')" style="background: white; color: var(--text-dark); border: 1px solid #e2e8f0;">
+                        <img id="quizFromFlag" src="https://flagcdn.com/16x12/us.png" alt="flag">
+                        <span id="quizFromLangText">English</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right" style="color: var(--text-muted);"></i>
+                    <div class="lang-pill" onclick="openLangModal('quizTo')" style="background: white; color: var(--text-dark); border: 1px solid #e2e8f0;">
+                        <img id="quizToFlag" src="https://flagcdn.com/16x12/bd.png" alt="flag">
+                        <span id="quizToLangText">Bengali</span>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="screen-content">
+                <div class="quiz-card">
+                    <h3 id="quizQuestion">Select languages above and click Next to start!</h3>
+                    <div class="quiz-options">
+                        <button class="option-btn" style="display:none;"></button>
+                        <button class="option-btn" style="display:none;"></button>
+                        <button class="option-btn" style="display:none;"></button>
+                        <button class="option-btn" style="display:none;"></button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 20px; width: 100%;">
+                        <button class="action-btn-main" id="resetQuizBtn" onclick="resetQuizScore()" style="background: #e2e8f0; color: #475569; flex: 1;"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+                        <button class="action-btn-main" id="nextQuizBtn" onclick="generateNextQuiz()" style="flex: 2;">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="langModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Select Language</h3>
+                    <i class="fa-solid fa-xmark" onclick="closeLangModal()"></i>
+                </div>
+                <div class="lang-search-box">
+                    <input type="text" id="langSearch" placeholder="Search language..." onkeyup="filterLanguages()">
+                </div>
+                <div class="lang-list" id="modalLangList"></div>
+            </div>
+        </div>
+
+        <div id="menuModal" class="modal hidden">
+            <div class="modal-content" style="max-width: 300px; padding: 20px;">
+                <div class="modal-header">
+                    <h3>App Options</h3>
+                    <i class="fa-solid fa-xmark" onclick="closeMenuModal()"></i>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+                    <div class="lang-item" onclick="toggleDarkMode(); closeMenuModal();" style="cursor: pointer; padding: 10px; border-radius: 8px;">
+                        <i class="fa-solid fa-moon" style="margin-right: 10px; color: #818cf8;"></i> <span>Dark Mode</span>
+                    </div>
+                    <div class="lang-item" onclick="switchScreen('quizScreen'); closeMenuModal();" style="cursor: pointer; padding: 10px; border-radius: 8px;">
+                        <i class="fa-solid fa-graduation-cap" style="margin-right: 10px; color: #ec4899;"></i> Practice Quiz
+                    </div>
+                    <div class="lang-item" onclick="alert('App Version: 3.0.0 Pro (2026)')" style="cursor: pointer; padding: 10px; border-radius: 8px;">
+                        <i class="fa-solid fa-circle-info" style="margin-right: 10px; color: #06b6d4;"></i> About App
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="global-bottom-nav">
+            <div class="nav-tab active" onclick="switchScreen('homeScreen')"><i class="fa-solid fa-house"></i><span>Home</span></div>
+            <div class="nav-tab" onclick="switchScreen('transScreen')"><i class="fa-solid fa-language"></i><span>Translate</span></div>
+            <div class="nav-tab" onclick="switchScreen('offlineSearchScreen')"><i class="fa-solid fa-circle-check"></i><span>Offline</span></div>
+            <div class="nav-tab" onclick="switchScreen('aiScreen')"><i class="fa-solid fa-robot"></i><span>AI</span></div>
+            <div class="nav-tab" onclick="switchScreen('quizScreen')"><i class="fa-solid fa-graduation-cap"></i><span>Quiz</span></div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
