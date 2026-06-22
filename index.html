@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta property="og:title" content="All-in-One Global Dictionary Pro" />
+<meta property="og:description" content="50 Important Languages in One Place with Offline Dictionary, Translate, AI Assistant, and Quiz." />
+<meta property="og:image" content="https://mdawsaf95-pixel.github.io/All-In-One-Dictionary-/logo.png" />
+<meta property="og:url" content="https://mdawsaf95-pixel.github.io/All-In-One-Dictionary-/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All-in-One Global Dictionary Pro</title>
-    <link rel="apple-touch-icon" href="icon2(1).png">
-<link rel="icon" type="image/png" href="icon2(1).png">
+    <title>All-in-One Global Translator</title>
+
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#4f46e5">
@@ -70,15 +73,66 @@
                     </div>
                 </div>
 
-                <div class="section-title">Word of the Day</div>
-                <div class="word-card-day" id="dailyWordCard">
-                    <div class="card-day-header">
-                        <h4 id="dailyWordTitle">Serendipity</h4>
-                        <i class="fa-solid fa-volume-high"></i>
-                    </div>
-                    <p class="pos-tag">Noun</p>
-                    <p class="word-definition" id="dailyWordDef">The occurrence and development of events by chance in a happy or beneficial way.</p>
+             <div class="section-title">Account Setup</div>
+                <div class="word-card-day" style="padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;">
+                    <p style="margin: 0; font-size: 14px; color: #666; font-weight: 500;">Connect your profile to customize your experience</p>
+                    
+                    <button id="fb-login-btn" onclick="fbLogin()" style="background-color: #1877F2; color: white; padding: 12px 16px; border: none; border-radius: 12px; cursor: pointer; font-size: 15px; font-weight: bold; width: 100%; box-shadow: 0 4px 10px rgba(24, 119, 242, 0.2); transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 5px;">
+                        Login with Facebook
+                    </button>
+                    
+                    <div id="user-info" style="font-size: 14px; font-weight: bold; color: #333;"></div>
                 </div>
+
+                <script>
+                    window.fbAsyncInit = function() {
+                        FB.init({
+                            appId      : '1311917834447006', // আপনার অ্যাপ আইডি
+                            cookie     : true,
+                            xfbml      : true,
+                            version    : 'v18.0'
+                        });
+                        FB.getLoginStatus(function(response) {
+                            statusChangeCallback(response);
+                        });
+                    };
+
+                    (function(d, s, id) {
+                        var js, fjs = d.getElementsByTagName(s)[0];
+                        if (d.getElementById(id)) return;
+                        js = d.createElement(s); js.id = id;
+                        js.src = "https://connect.facebook.net/en_US/sdk.js";
+                        fjs.parentNode.insertBefore(js, fjs);
+                    }(document, 'script', 'facebook-jssdk'));
+
+                    function statusChangeCallback(response) {
+                        if (response.status === 'connected') {
+                            fetchUserData();
+                        } else {
+                            document.getElementById('user-info').innerHTML = 'Please log in.';
+                        }
+                    }
+
+                    function fbLogin() {
+                        FB.login(function(response) {
+                            if (response.authResponse) {
+                                fetchUserData();
+                            } else {
+                                console.log('User cancelled login or did not fully authorize.');
+                            }
+                        }, {scope: 'public_profile,email'});
+                    }
+
+                    function fetchUserData() {
+                        FB.api('/me', {fields: 'name,picture'}, function(response) {
+                            document.getElementById('user-info').innerHTML = `
+                                <p style="color: #1877F2; margin-bottom: 8px; font-size: 15px;">Welcome, ${response.name}!</p>
+                                <img src="${response.picture.data.url}" alt="${response.name}" style="border-radius: 50%; width: 50px; height: 50px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                            `;
+                            document.getElementById('fb-login-btn').style.display = 'none';
+                        });
+                    }
+                </script>
             </div>
         </section>
 
@@ -263,6 +317,63 @@
                 </div>
             </div>
         </div>
+     <div style="padding: 10px 15px; text-align: center; width: 100%; box-sizing: border-box;">
+    <button id="fb-login-btn" onclick="fbLogin()" style="background-color: #1877F2; color: white; padding: 10px 16px; border: none; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: bold; width: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; gap: 8px;">
+        Login with Facebook
+    </button>
+    <div id="user-info" style="margin-top: 8px; font-size: 14px; font-weight: bold; color: #333;"></div>
+</div>
+
+<div><script>
+    window.fbAsyncInit = function() {
+        FB.init({
+            appId      : '1311917834447006', // আপনার অ্যাপ আইডি এখানে যুক্ত করা হয়েছে
+            cookie     : true,
+            xfbml      : true,
+            version    : 'v18.0'
+        });
+        FB.getLoginStatus(function(response) {
+            statusChangeCallback(response);
+        });
+    };
+
+    // ফেসবুক SDK লোড করার অফিশিয়াল কোড
+    (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = "https://connect.facebook.net/en_US/sdk.js";
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+
+    function statusChangeCallback(response) {
+        if (response.status === 'connected') {
+            fetchUserData();
+        } else {
+            document.getElementById('user-info').innerHTML = 'Please log in.';
+        }
+    }
+
+    function fbLogin() {
+        FB.login(function(response) {
+            if (response.authResponse) {
+                fetchUserData();
+            } else {
+                console.log('User cancelled login or did not fully authorize.');
+            }
+        }, {scope: 'public_profile,email'});
+    }
+
+    function fetchUserData() {
+        FB.api('/me', {fields: 'name,picture'}, function(response) {
+            document.getElementById('user-info').innerHTML = `
+                <p style="color: #1877F2; margin-bottom: 5px;">Welcome, ${response.name}!</p>
+                <img src="${response.picture.data.url}" alt="${response.name}" style="border-radius: 50%; width: 40px; height: 40px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+            `;
+            document.getElementById('fb-login-btn').style.display = 'none';
+        });
+    }
+</script></div>
 
         <nav class="global-bottom-nav">
             <div class="nav-tab active" onclick="switchScreen('homeScreen')"><i class="fa-solid fa-house"></i><span>Home</span></div>
